@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -e
+
+bundle check || bundle install
+bun install --frozen-lockfile 2>/dev/null || bun install
+
+if [ -f tmp/pids/server.pid ]; then
+  rm tmp/pids/server.pid
+fi
+
+exec "$@"
